@@ -1,42 +1,50 @@
-import { useState } from 'react'
-import Sidebar from './components/Sidebar'
-import FileViewer from './components/FileViewer'
-import catalog from './data/catalog'
+import React, { useState } from 'react';
+import DashboardLayout from './components/layout/DashboardLayout';
+import AudienceAds from './sections/AudienceAds';
+import Cannibalisation from './sections/Cannibalisation';
+import DuelCTR from './sections/DuelCTR';
+import VuesVsPosition from './sections/VuesVsPosition';
+import DepensesVsVentes from './sections/DepensesVsVentes';
+import GouffresFinanciers from './sections/GouffresFinanciers';
+import OpportunitesCTR from './sections/OpportunitesClickThrough';
+import SEOQuickWins from './sections/SEOQuickWins';
+import RentabiliteCampagnes from './sections/RentabiliteCampagnes';
+import GeoPerformance from './sections/GeoPerformance';
+import CoupeBudgetaire from './sections/CoupeBudgetaire';
+import PrioritesSEO from './sections/PrioritesSEO';
+import Saisonnalite from './sections/Saisonnalite';
+import ComportementAchat from './sections/ComportementAchat';
+import Synthese from './sections/Synthese';
+import './App.css';
 
-import Mission from './pages/Mission'
-import DeviceComparison from './pages/DeviceComparison'
-import AdScheduling from './pages/AdScheduling'
+const SECTIONS = {
+  'audience': AudienceAds,
+  'cannibalisation': Cannibalisation,
+  'duel_ctr': DuelCTR,
+  'vues_position': VuesVsPosition,
+  'depenses_ventes': DepensesVsVentes,
+  'gouffres': GouffresFinanciers,
+  'ctr_opportunities': OpportunitesCTR,
+  'seo_quick_wins': SEOQuickWins,
+  'rentabilite': RentabiliteCampagnes,
+  'geo_perf': GeoPerformance,
+  'coupe_budget': CoupeBudgetaire,
+  'priorites_seo': PrioritesSEO,
+  'saisonnalite': Saisonnalite,
+  'achats': ComportementAchat,
+  'synthese': Synthese,
+};
 
 function App() {
-  const [activeSection, setActiveSection] = useState(null)
-  const [activeFile, setActiveFile] = useState(null)
+  const [activeTab, setActiveTab] = useState('audience');
 
-  const sectionColor = activeSection ? catalog[activeSection]?.color : undefined
+  const ActiveComponent = SECTIONS[activeTab];
 
   return (
-    <div className="app-layout">
-      <Sidebar
-        activeSection={activeSection}
-        onSelectSection={(key) => {
-          setActiveSection(key === activeSection ? null : key)
-          setActiveFile(null)
-        }}
-        activeFile={activeFile}
-        onSelectFile={setActiveFile}
-      />
-      <main className="main-content">
-        {activeSection === 'mission' ? (
-          <Mission />
-        ) : activeSection === 'deviceComparison' ? (
-          <DeviceComparison />
-        ) : activeSection === 'adScheduling' ? (
-          <AdScheduling />
-        ) : (
-          <FileViewer file={activeFile} sectionColor={sectionColor} catalog={catalog} />
-        )}
-      </main>
-    </div>
-  )
+    <DashboardLayout activeTab={activeTab} onTabChange={setActiveTab}>
+      <ActiveComponent />
+    </DashboardLayout>
+  );
 }
 
-export default App
+export default App;

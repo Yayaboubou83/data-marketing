@@ -1,1 +1,14 @@
-/* all styles in index.css */
+#root {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+main {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    padding: 2rem;
+    background: linear-gradient(to bottom right, hsl(var(--bg-primary)), #0f1218);
+}
